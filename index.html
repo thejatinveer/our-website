@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1fbfc;--card:#ffffffb8;--line:#1b17330f;--ink:#1b1733;--soft:#6b6784;--grad:linear-gradient(120deg,#a8eef0,#c3bcff 55%,#ffc2d4)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0c1a;--card:#1a172ca8;--line:#ffffff17;--ink:#f3f1ff;--soft:#a5a0c2}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 Outfit,system-ui,sans-serif;overflow-x:hidden;padding-bottom:7rem}
+.aura{position:fixed;inset:-20%;z-index:-1;filter:blur(70px);opacity:.38;background:radial-gradient(circle at 20% 25%,#6fd3dc,transparent 32%),radial-gradient(circle at 82% 22%,#ff9bb4,transparent 30%),radial-gradient(circle at 60% 85%,#79c8ff,transparent 32%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-4%) rotate(10deg)}}
+main{width:min(1080px,100% - 2rem);margin:auto}
+h1{font-size:clamp(2.8rem,7.5vw,5.8rem);font-weight:500;line-height:1.02;letter-spacing:-.045em}
+h2{font-size:1.25rem;font-weight:500;letter-spacing:-.01em;margin-bottom:1.25rem}
+button,input{font:inherit;color:inherit}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.15rem;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-decoration:none;font-weight:500;color:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover,button:hover{transform:translateY(-2px)}
+.primary{background:var(--grad);color:#1b1733;border:0;box-shadow:0 10px 28px -10px #6fd3dc}
+:focus-visible,.btn:focus-within{outline:2px solid #6fd3dc;outline-offset:3px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=range]{width:100%;accent-color:#4cc3cf;cursor:pointer}
+
+.hero{min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:2rem 0}
+.hero p{font-size:1.15rem;font-weight:300;color:var(--soft);max-width:36ch;margin:1.5rem 0 2rem}
+.stage{position:relative;aspect-ratio:4/5;max-height:76svh;width:100%}
+.orb{position:absolute;inset:10% 4% 6%;border-radius:48% 52% 45% 55%/55% 48% 52% 45%;background:var(--grad);animation:morph 11s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:55% 45% 55% 45%/45% 55% 45% 55%;rotate:8deg}}
+.actor{position:absolute;inset:0;display:grid;place-items:center;transition:transform .25s ease-out}
+.actor img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 20px 24px #0005);cursor:pointer}
+.actor .btn{background:#ffffff33;border:1px solid #fff8;color:#fff;backdrop-filter:blur(12px)}
+.boop{animation:boop .5s}@keyframes boop{35%{scale:1.07 .93}65%{scale:.96 1.04}}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.25rem}
+.card{position:relative;min-width:0;padding:clamp(1.25rem,3vw,2rem);border-radius:28px;border:1px solid var(--line);background:radial-gradient(420px circle at var(--x,-500px) var(--y,-500px),#7fe3e83d,transparent 65%),var(--card);backdrop-filter:blur(24px);scroll-margin-top:1rem}
+#letter{grid-column:span 7}#note{grid-column:span 5}#watch{grid-column:span 12}#listen,#photos{grid-column:span 6}
+#note{background:var(--grad);color:#1b1733;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:2rem}
+#note .btn,#note button{background:#ffffff2b;border-color:#fff5}
+blockquote{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:400;line-height:1.18;letter-spacing:-.025em}
+.swap{animation:swap .5s}@keyframes swap{from{opacity:0;filter:blur(8px);transform:translateY(10px)}}
+
+.sheet{position:relative;max-height:150px;overflow:hidden;border-radius:18px;padding:1.5rem;margin-bottom:1.25rem;background:linear-gradient(160deg,#fff,#fbf3ff);color:#2b2447;font:500 1.55rem/1.45 Caveat,cursive;white-space:pre-line;transition:max-height .7s ease}
+.sheet::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#fbf5ff);transition:opacity .4s}
+.sheet.open{max-height:60rem}.sheet.open::after{opacity:0;pointer-events:none}
+
+.screen{aspect-ratio:16/9;border-radius:18px;overflow:hidden;display:grid;place-items:center;text-align:center;padding:0;background:linear-gradient(135deg,#17132e,#35245c);color:#fff}
+.screen video,.screen iframe{width:100%;height:100%;border:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-top:1rem}
+.field{flex:1;min-width:200px;min-height:44px;padding:0 1.15rem;border-radius:99px;border:1px solid var(--line);background:var(--card)}
+
+.cover{height:200px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:1rem}
+.cover i{width:7px;height:70px;border-radius:9px;background:#1b1733;scale:1 .25;animation:eq .8s ease-in-out infinite alternate paused}
+.cover i:nth-child(2n){animation-duration:.55s;animation-delay:-.3s}.cover i:nth-child(3n){animation-duration:1.1s;animation-delay:-.6s}
+.playing .cover i{animation-play-state:running}@keyframes eq{to{scale:1 1.3}}
+#song{font-weight:500;overflow-wrap:anywhere}
+#time{color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+
+.pic{aspect-ratio:1;max-height:340px;width:100%;border-radius:20px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(145deg,#79c8ff,#6fd3dc 55%,#ff9bb4);color:#1b1733;touch-action:pan-y;transition:transform .2s ease-out}
+.pic img{width:100%;height:100%;object-fit:cover;animation:swap .6s}
+#caption{width:100%;margin-top:.75rem;border:0;background:transparent;text-align:center;font:500 1.5rem Caveat,cursive}
+
+nav{position:fixed;z-index:9;left:50%;translate:-50% 0;bottom:calc(.75rem + env(safe-area-inset-bottom));display:flex;padding:.35rem;border-radius:99px;border:1px solid var(--line);background:var(--card);backdrop-filter:blur(24px);box-shadow:0 14px 40px -16px #0006;max-width:calc(100% - 1rem)}
+nav a{color:var(--soft);text-decoration:none;padding:.5rem .85rem;border-radius:99px;font-size:.9rem;font-weight:500}
+nav a[aria-current]{background:var(--grad);color:#1b1733}
+
+.sky{position:relative;overflow:hidden;color:#fff;margin-bottom:2rem;background:linear-gradient(#000004,#07102e 28%,#0d2466 50%,#1d55ad 68%,#55a9e0 84%,#b5ecf4)}
+.sky .hero{position:relative;z-index:2;width:min(1080px,100% - 2rem);margin:auto;padding:3rem 0 230px}
+.sky .hero p{color:#e3f4ff}
+.sky .orb{opacity:.85}
+.slot{border:2px dashed #1b1733;border-radius:20px;padding:1.25rem;color:#1b1733;text-align:center}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.15}}
+.shoot{position:absolute;top:8%;left:70%;width:110px;height:2px;background:linear-gradient(90deg,#fff,transparent);rotate:-30deg;opacity:0;animation:shoot 7s infinite}
+@keyframes shoot{0%{opacity:0;translate:0 0}3%{opacity:1}12%,100%{opacity:0;translate:-260px 150px}}
+.planet{position:absolute;border-radius:50%;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -14px}}
+.p1{width:70px;height:70px;top:7%;left:48%;background:radial-gradient(circle at 30% 30%,#ffe3ec,#d98bb8 55%,#4d2a63)}
+.p1::after{content:"";position:absolute;inset:38% -38%;border:3px solid #ffd9e6aa;border-radius:50%;rotate:-18deg}
+.p2{width:34px;height:34px;top:5%;left:9%;background:radial-gradient(circle at 30% 30%,#d9ffff,#58bfd0 55%,#123b57)}
+.p3{width:110px;height:110px;top:20%;right:-35px;background:radial-gradient(circle at 30% 30%,#eae6ff,#8f83d8 50%,#241c55)}
+.hill{position:absolute;left:-10%;right:-10%;bottom:-70px;height:170px;border-radius:50% 50% 0 0;background:linear-gradient(#8fd9b6,#4fa98a)}
+.deco{position:absolute;z-index:1;bottom:55px}
+.mill{left:4%;width:120px;bottom:80px}.cat{right:6%;width:100px;bottom:48px}.sushi{left:50%;width:130px;translate:-50% 0;bottom:42px;z-index:2}
+.blades{transform-origin:60px 55px;animation:spin 12s linear infinite}@keyframes spin{to{rotate:360deg}}
+.tail{transform-origin:70px 98px;animation:wag 1.8s ease-in-out infinite alternate}@keyframes wag{to{rotate:14deg}}
+.flowers{position:absolute;z-index:1;left:0;right:0;bottom:0;height:70px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.flowers i{position:relative;width:3px;height:34px;background:#2f7d62;transform-origin:bottom;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-6deg}to{rotate:6deg}}
+.flowers i::after{content:"";position:absolute;left:-6px;top:-14px;width:15px;height:18px;background:var(--c);border-radius:2px 2px 50% 50%;clip-path:polygon(0 0,25% 35%,50% 0,75% 35%,100% 0,100% 100%,0 100%)}
+.flowers i.lav{height:52px}
+.flowers i.lav::after{left:-4px;top:-20px;width:11px;height:36px;clip-path:none;background:radial-gradient(circle,#b9a2ff 55%,transparent 60%) 0 0/6px 7px}
+@media (max-width:800px){.p1{left:75%;top:2%}.mill{width:85px}.cat{width:72px;right:3%}.sushi{width:96px}.hero{grid-template-columns:1fr;text-align:center;gap:1rem}.hero p{margin-inline:auto}.stage{max-width:380px;margin:auto}.grid>.card{grid-column:1/-1}nav a{font-size:.78rem;padding:.5rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="sky" id="home">
+<div id="stars" aria-hidden="true"></div>
+<div aria-hidden="true"><b class="shoot"></b><b class="planet p1"></b><b class="planet p2"></b><b class="planet p3"></b><div class="hill"></div>
+<svg class="deco mill" viewBox="0 0 120 160"><path d="M42 55h36l16 105H26z" fill="#35466f"/><path d="M38 58Q60 26 82 58z" fill="#e88aa6"/><rect x="51" y="130" width="18" height="30" rx="9" fill="#ffe7a8"/><g class="blades" fill="#f5fbff" stroke="#35466f"><path d="M56 55V3h18v42zM60 51h52v18H70zM64 55v52H46V65zM60 59H8V41h42z"/></g><circle cx="60" cy="55" r="6" fill="#35466f"/></svg>
+<svg class="deco cat" viewBox="0 0 100 110"><path class="tail" d="M70 98q30 2 22-34" fill="none" stroke="#2b2447" stroke-width="9" stroke-linecap="round"/><path d="M20 108q-4-50 30-50t30 50z" fill="#2b2447"/><path d="M22 42V8l18 13h20L78 8v34q0 24-28 24T22 42" fill="#2b2447"/><circle cx="39" cy="39" r="4" fill="#a8eef0"/><circle cx="61" cy="39" r="4" fill="#a8eef0"/><path d="M46 49h8l-4 5z" fill="#ffc2d4"/></svg>
+<svg class="deco sushi" viewBox="0 0 130 60"><rect x="4" y="30" width="62" height="24" rx="12" fill="#fffdf7"/><path d="M3 34Q5 14 35 15t32 19q-32 9-64 0" fill="#ff9279"/><path d="M20 19l8 17M37 17l8 21M53 22l5 13" stroke="#ffd5c8" stroke-width="3"/><rect x="80" y="18" width="44" height="38" rx="14" fill="#1d3a35"/><ellipse cx="102" cy="21" rx="22" ry="12" fill="#fffdf7" stroke="#1d3a35" stroke-width="4"/><circle cx="102" cy="21" r="5" fill="#ff9279"/></svg>
+<div class="flowers" id="flowers"></div></div>
+<div class="hero">
+ <div><h1 id="title"></h1><p id="intro"></p><a class="btn primary" href="#letter">Read your letter</a></div>
+ <div class="stage" id="stage"><div class="orb"></div><div class="actor" id="actor"><span class="slot">Character PNG goes here</span></div></div>
+</div>
+</header>
+<main>
+<div class="grid">
+ <section class="card" id="letter"><h2>A letter for you</h2><div class="sheet" id="sheet"></div><button class="primary" id="openLetter" aria-expanded="false">Open letter</button></section>
+ <section class="card" id="note"><h2>Little reminder</h2><blockquote id="quote" aria-live="polite"></blockquote><button id="nextQuote">Show another</button></section>
+ <section class="card" id="watch"><h2>Watch</h2>
+  <div class="screen" id="screen"><p>A video is coming soon.</p></div>
+  <p class="row" id="videoHelp" aria-live="polite"></p>
+ </section>
+ <section class="card" id="listen"><h2>Listen</h2>
+  <div class="cover" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p id="song" aria-live="polite">Songs are coming soon</p>
+  <input type="range" id="seek" value="0" step="0.1" aria-label="Song position"><p id="time">0:00 / 0:00</p>
+  <div class="row"><button id="prevSong">Previous</button><button class="primary" id="play">Play</button><button id="nextSong">Next</button></div>
+  <audio id="audio" preload="metadata"></audio>
+ </section>
+ <section class="card" id="photos"><h2>Moments</h2>
+  <div class="pic" id="pic">Photos are coming soon</div><p id="caption"></p>
+  <div class="row"><button id="prevPic">Previous</button><button id="nextPic">Next</button></div>
+ </section>
+</div>
+</main>
+<nav aria-label="Jump to"><a href="#home">Home</a><a href="#letter">Letter</a><a href="#note">Note</a><a href="#watch">Video</a><a href="#listen">Music</a><a href="#photos">Photos</a></nav>
+<script>
+/* ===== MAKE IT YOURS ===== */
+const CONFIG = {
+  title: "A little place made just for you my soul.",
+  intro: "Stay as long as you want my love. whenever you miss me, feel lonely or need me.",
+  character: "assets/chica.png",  // "assets/character.png"
+  letter: "Dear You,\n\nYou showed me the beauty of love. The undescribable feeling i feel with you. The aliveness. The feeling of being at home. I love you so much.\n\nThank you for being you.\n\nWith love,\nme",
+  quotes: ["You’re a pure soul.", "Go drink some water. I mean it.", "I love your voice.", "Feeling bad? look at your beautiful smile."],
+  video: "assets/Maître Gims - Est-ce Que Tu M'aimes _ (Lyrics) 720P.mp4",      // YouTube, Vimeo or "assets/clip.mp4"
+  songs: [{title: "Our song", src: "assets/Nightcore Switching Vocals - Est-ce que tu m'aimes_.mp3"}],      // [{title:"Our song", src:"assets/song.mp3"}]
+  photos: [{src: "assets/us.png", caption: "Us?!"}],      // [{src:"assets/us.jpg", caption:"that day"}]
+};
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const replay = el => { el.classList.remove("swap", "boop"); void el.offsetWidth; };
+$("title").textContent = CONFIG.title;
+$("intro").textContent = CONFIG.intro;
+$("sheet").textContent = CONFIG.letter;
+$("quote").textContent = CONFIG.quotes[0];
+
+/* Stars and flower field */
+for (let i = 0; i < 110; i++) {
+  const d = document.createElement("b"), z = Math.random() * 2 + 1;
+  d.className = "star";
+  d.style.cssText = `width:${z}px;height:${z}px;left:${Math.random() * 100}%;top:${Math.random() ** 1.6 * 60}%;animation-delay:${-Math.random() * 6}s`;
+  $("stars").append(d);
+}
+for (let i = 0, n = Math.min(60, innerWidth / 18); i < n; i++) {
+  const f = document.createElement("i");
+  if (i % 7 < 3) f.className = "lav";
+  f.style.cssText = `--c:${["#ff9bb8", "#ffd88a", "#ff8f8f", "#fff"][i % 4]};animation-delay:${-Math.random() * 3}s`;
+  $("flowers").append(f);
+}
+
+/* Pointer effects: card glow and gentle tilt */
+document.querySelectorAll(".card").forEach(c => c.onpointermove = e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--x", e.clientX - r.left + "px");
+  c.style.setProperty("--y", e.clientY - r.top + "px");
+});
+function tilt(area, el) {
+  area.addEventListener("pointermove", e => {
+    if (calm || e.pointerType === "touch") return;
+    const r = area.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+  });
+  area.addEventListener("pointerleave", () => el.style.transform = "");
+}
+tilt($("stage"), $("actor")); tilt($("pic"), $("pic"));
+
+/* Character */
+function setCharacter(src) {
+  const img = new Image();
+  img.src = src; img.alt = "Your character";
+  img.onclick = () => { replay($("actor")); $("actor").classList.add("boop"); };
+  $("actor").replaceChildren(img);
+}
+if (CONFIG.character) setCharacter(CONFIG.character);
+
+$("openLetter").onclick = e => {
+  const open = $("sheet").classList.toggle("open");
+  e.currentTarget.textContent = open ? "Close letter" : "Open letter";
+  e.currentTarget.setAttribute("aria-expanded", open);
+};
+let q = 0;
+$("nextQuote").onclick = () => {
+  const el = $("quote");
+  el.textContent = CONFIG.quotes[++q % CONFIG.quotes.length];
+  replay(el); el.classList.add("swap");
+};
+
+/* Video */
+const audio = $("audio");
+function playVideo(src) {
+  const yt = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+  const vm = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  const el = document.createElement(yt || vm ? "iframe" : "video");
+  $("videoHelp").textContent = "";
+  audio.pause();
+  if (yt || vm) {
+    el.title = "Video player";
+    el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    el.referrerPolicy = "strict-origin-when-cross-origin";
+    el.src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : `https://player.vimeo.com/video/${vm[1]}`;
+    const link = document.createElement("a");
+    link.className = "btn"; link.target = "_blank"; link.rel = "noopener";
+    link.href = yt ? `https://youtu.be/${yt[1]}` : `https://vimeo.com/${vm[1]}`;
+    link.textContent = "Not playing? Open it in a new tab";
+    $("videoHelp").append(link);
+  } else {
+    el.controls = el.playsInline = true; el.src = src;
+    el.onplay = () => audio.pause();
+    el.onerror = () => $("videoHelp").textContent = "That video didn’t load. Try a direct .mp4 link or choose a file.";
+  }
+  $("screen").replaceChildren(el);
+}
+if (CONFIG.video) playVideo(CONFIG.video);
+
+/* Music */
+const songs = [...CONFIG.songs]; let s = 0;
+const fmt = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
+const start = () => audio.play().catch(() => $("song").textContent = "That song didn’t play. Try an MP3 file.");
+function loadSong(i, auto) {
+  if (!songs.length) return;
+  s = (i + songs.length) % songs.length;
+  audio.src = songs[s].src; $("song").textContent = songs[s].title;
+  if (auto) start();
+}
+$("play").onclick = () => !songs.length ? null : audio.paused ? start() : audio.pause();
+$("prevSong").onclick = () => loadSong(s - 1, true);
+$("nextSong").onclick = () => loadSong(s + 1, true);
+audio.onplay = () => { $("listen").classList.add("playing"); $("play").textContent = "Pause"; $("screen").querySelector("video")?.pause(); };
+audio.onpause = () => { $("listen").classList.remove("playing"); $("play").textContent = "Play"; };
+audio.onended = () => loadSong(s + 1, true);
+audio.ontimeupdate = audio.onloadedmetadata = () => {
+  $("seek").value = audio.currentTime / audio.duration * 100 || 0;
+  $("time").textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`;
+};
+$("seek").oninput = e => { if (audio.duration) audio.currentTime = e.target.value / 100 * audio.duration; };
+loadSong(0);
+
+/* Photos */
+const photos = [...CONFIG.photos]; let p = 0, x0 = null;
+function showPhoto(i) {
+  if (!photos.length) return;
+  p = (i + photos.length) % photos.length;
+  const img = new Image();
+  img.src = photos[p].src; img.alt = photos[p].caption || "Photo"; img.draggable = false;
+  $("pic").replaceChildren(img); $("caption").textContent = photos[p].caption || "";
+}
+$("prevPic").onclick = () => showPhoto(p - 1);
+$("nextPic").onclick = () => showPhoto(p + 1);
+$("pic").onpointerdown = e => x0 = e.clientX;
+$("pic").onpointerup = e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) showPhoto(p + (e.clientX < x0 ? 1 : -1)); x0 = null; };
+showPhoto(0);
+
+const links = [...document.querySelectorAll("nav a")];
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.hash === "#" + en.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+}), { rootMargin: "-40% 0px -55% 0px" });
+links.forEach(a => spy.observe(document.querySelector(a.hash)));
+</script>
+</body>
+</html>
